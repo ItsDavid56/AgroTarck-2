@@ -10,12 +10,12 @@ plugins {
 
 android {
     namespace   = "com.corall.agrotrack"
-    compileSdk  = 35
+    compileSdk  = 36 //Se actualizo de 35 >>> 36
 
     defaultConfig {
         applicationId  = "com.corall.agrotrack"
         minSdk         = 28
-        targetSdk      = 35
+        targetSdk      = 36 //Se actualizo de 35 >>> 36
         versionCode    = 1
         versionName    = "1.0.0"
 
@@ -58,10 +58,12 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.cardview)
     // Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.lifecycle.runtime)
     implementation(libs.androidx.lifecycle.compose)
@@ -80,6 +82,12 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
+
+    //Nuevas dependencias (Update)
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.navigation:navigation-fragment-ktx:2.8.5")
+    implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
 
     // Room
     implementation(libs.room.runtime)
